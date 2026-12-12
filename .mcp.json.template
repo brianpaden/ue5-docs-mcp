@@ -7,11 +7,10 @@
         "run",
         "--directory",
         "/REPLACE/WITH/PATH/TO/ue5-docs-mcp",
-        "python",
-        "-m",
-        "mcp_server.server"
+        "ue5-docs",
+        "serve"
       ],
-      "description": "Unreal Engine versioned documentation with hybrid RAG search (auto-selects newest version under docs/<version>/)"
+      "description": "Unreal Engine versioned documentation with hybrid RAG search (auto-selects the newest version under docs/<version>/)"
     },
     "unreal-editor": {
       "url": "http://127.0.0.1:8000/mcp",

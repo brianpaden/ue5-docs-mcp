@@ -23,13 +23,19 @@ site/
 # RTFM index (local only, auto-regenerated)
 .rtfm/
 
-# Large generated files (regenerate with build_guide.py / build_rag_index.py)
+# Derived artifacts (regenerate with `ue5-docs guide` / `ue5-docs index`).
+# Scraped Markdown under docs/<version>/ IS committed; these are not.
 GUIDE_BOOK.md
 GUIDE_INDEX.md
 mkdocs.yml
 rag-index.db
 *.db-wal
 *.db-shm
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 
 # OS files
 .DS_Store
