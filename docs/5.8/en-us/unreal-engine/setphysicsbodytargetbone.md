@@ -1,0 +1,33 @@
+# Set Physics Body Target Bone
+
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyTargetBone
+
+> Application Version: 5.8
+
+### Description
+
+Sets what bone is targeted by the simulation - i.e. where the simulation output is written to.
+Note: This node only runs during the construction event (before physics instantiation,
+after which this data is frozen).
+
+### Information
+
+|  |  |
+| --- | --- |
+| Plugin | [ControlRigPhysics](https://dev.epicgames.com/documentation/unreal-engine/API/PluginIndex/ControlRigPhysics?application_version=5.8) |
+| Category | RigPhysics |
+| Tags | Physics |
+| Type | [FRigUnit\_HierarchySetPhysicsBodyTargetBone](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRigPhysics/FRigUnit_HierarchySetPhysicsBody-_10?application_version=5.8) |
+
+### IO
+
+| Name | Description | Permitted Types | Default Value |
+| --- | --- | --- | --- |
+| ExecutePin | This property is used to chain multiple mutable units together | [Execute Context](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/RigVM/FRigVMExecuteContext?application_version=5.8) |  |
+
+### Inputs
+
+| Name | Description | Permitted Types | Default Value |
+| --- | --- | --- | --- |
+| PhysicsBodyComponentKey | The Physics Body to be updated | [Rig Component Key](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRig/FRigComponentKey?application_version=5.8) | (ElementKey=(Type=Bone,Name=""),Name="PhysicsBody") |
+| TargetBone | The bone to use as a target for the Physics Body - i.e. where its transforms should be written to. | [Rig Element Key](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRig/FRigElementKey?application_version=5.8) | (Type=Bone,Name="") |

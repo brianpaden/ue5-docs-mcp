@@ -1,8 +1,12 @@
 import argparse
+import email.utils
 import json
+import random
 import re
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
@@ -231,8 +235,106 @@ def parse_failures_markdown(path: Path) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Network
+# Network / Rate Limiting
 # ---------------------------------------------------------------------------
+
+def parse_retry_after(value: Optional[str]) -> Optional[float]:
+    """Parse an HTTP Retry-After header (seconds or HTTP-date) into delay seconds."""
+    if not value:
+        return None
+    raw = value.strip()
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        pass
+    try:
+        dt = email.utils.parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return max(0.0, (dt - datetime.now(timezone.utc)).total_seconds())
+    except Exception:
+        return None
+
+
+class RateLimiter:
+    """Thread-safe global request pacer with shared 429 cooldown."""
+
+    def __init__(self, min_interval: float = 0.0) -> None:
+        self._min_interval = max(0.0, min_interval)
+        self._lock = threading.Lock()
+        self._next_allowed = 0.0
+        self._cooldown_until = 0.0
+
+    def wait(self) -> None:
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                target = max(self._next_allowed, self._cooldown_until)
+                if now >= target:
+                    self._next_allowed = now + self._min_interval
+                    return
+                sleep_for = target - now
+            time.sleep(sleep_for)
+
+    def trigger_cooldown(self, seconds: float) -> None:
+        if seconds <= 0:
+            return
+        with self._lock:
+            until = time.monotonic() + seconds
+            if until > self._cooldown_until:
+                self._cooldown_until = until
+
+
+def fetch_json_with_retries(
+    *,
+    scraper: Any,
+    url: str,
+    params: Dict[str, str],
+    rate_limiter: RateLimiter,
+    retries: int,
+    retry_backoff: float,
+    max_backoff: float = 120.0,
+    label: str = "",
+) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+    attempts = 0
+    while True:
+        attempts += 1
+        rate_limiter.wait()
+        try:
+            resp = scraper.get(url, params=params, timeout=90)
+            if resp.status_code == 200:
+                return resp.json(), None, attempts
+            # 404 usually means removed/invalid slug; avoid wasting retries.
+            if resp.status_code == 404:
+                return None, "HTTP 404", attempts
+
+            is_rate_limited = resp.status_code == 429
+            is_retryable = is_rate_limited or resp.status_code in {500, 502, 503, 504}
+            if is_retryable and attempts <= retries:
+                retry_after = parse_retry_after(resp.headers.get("Retry-After"))
+                exp_delay = min(max_backoff, max(0.5, retry_backoff) * (2 ** (attempts - 1)))
+                if is_rate_limited:
+                    base_wait = max(retry_after or 0.0, max(5.0, exp_delay))
+                else:
+                    base_wait = max(retry_after or 0.0, exp_delay)
+                wait_for = min(max_backoff, base_wait) + random.uniform(0.25, 1.25)
+                if is_rate_limited:
+                    rate_limiter.trigger_cooldown(wait_for)
+                    print(
+                        f"Rate limited (HTTP 429) on {label or url}; "
+                        f"cooling down for {wait_for:.1f}s (attempt {attempts}/{retries + 1})"
+                    )
+                else:
+                    time.sleep(wait_for)
+                continue
+            return None, f"HTTP {resp.status_code}", attempts
+        except Exception as exc:
+            if attempts <= retries:
+                exp_delay = min(max_backoff, max(0.5, retry_backoff) * (2 ** (attempts - 1)))
+                time.sleep(exp_delay + random.uniform(0.1, 0.75))
+                continue
+            return None, str(exc), attempts
+
 
 def fetch_document_with_retries(
     scraper: Any,
@@ -240,30 +342,22 @@ def fetch_document_with_retries(
     app_version: str,
     retries: int,
     retry_backoff: float,
+    rate_limiter: RateLimiter,
+    max_backoff: float = 120.0,
 ) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
-    attempts = 0
-    while True:
-        attempts += 1
-        try:
-            params = {"path": page_path}
-            if app_version:
-                params["application_version"] = app_version
-            resp = scraper.get(f"{BASE_API_URL}/document.json", params=params, timeout=90)
-            if resp.status_code == 200:
-                return resp.json(), None, attempts
-            # 404 usually means removed/invalid slug; avoid wasting retries.
-            if resp.status_code == 404:
-                return None, "HTTP 404", attempts
-            # Retry for temporary errors.
-            if attempts <= retries:
-                time.sleep(max(0.0, retry_backoff) * attempts)
-                continue
-            return None, f"HTTP {resp.status_code}", attempts
-        except Exception as exc:
-            if attempts <= retries:
-                time.sleep(max(0.0, retry_backoff) * attempts)
-                continue
-            return None, str(exc), attempts
+    params = {"path": page_path}
+    if app_version:
+        params["application_version"] = app_version
+    return fetch_json_with_retries(
+        scraper=scraper,
+        url=f"{BASE_API_URL}/document.json",
+        params=params,
+        rate_limiter=rate_limiter,
+        retries=retries,
+        retry_backoff=retry_backoff,
+        max_backoff=max_backoff,
+        label=page_path,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -281,15 +375,17 @@ def process_entry(
     hash_to_relpath: Dict[str, str],
     retries: int,
     retry_backoff: float,
+    max_backoff: float,
+    rate_limiter: RateLimiter,
     skip_existing: bool,
-) -> Tuple[bool, Optional[Tuple[str, str, str]], Optional[Dict[str, Any]]]:
+) -> Tuple[bool, bool, Optional[Tuple[str, str, str]], Optional[Dict[str, Any]]]:
     """
-    Returns (success, success_tuple, failure_dict).
+    Returns (success, skipped, success_tuple, failure_dict).
     success_tuple = (title, source_url, rel_file)
     """
     slug = entry.get("slug") or ""
     if not slug:
-        return False, None, None
+        return False, False, None, None
 
     page_path = entry.get("page_path") or f"{locale}/{app_slug}/{slug}"
     parts = [p for p in page_path.strip("/").split("/") if p]
@@ -307,10 +403,11 @@ def process_entry(
     dest = out_dir / rel_file
     if skip_existing and dest.exists():
         # Read title from existing file for the index
-        first_line = dest.read_text(encoding="utf-8").splitlines()[0] if dest.exists() else ""
+        lines = dest.read_text(encoding="utf-8").splitlines()
+        first_line = lines[0] if lines else ""
         title = first_line.lstrip("# ").strip() if first_line.startswith("#") else slug
         source_url = f"{BASE_DOC_URL}/{page_path}"
-        return True, (title, source_url, rel_file), None
+        return True, True, (title, source_url, rel_file), None
 
     doc, err, attempts = fetch_document_with_retries(
         scraper=scraper,
@@ -318,10 +415,12 @@ def process_entry(
         app_version=app_version,
         retries=max(0, retries),
         retry_backoff=retry_backoff,
+        rate_limiter=rate_limiter,
+        max_backoff=max_backoff,
     )
 
     if doc is None:
-        return False, None, {"path": page_path, "error": err or "Unknown error", "attempts": attempts}
+        return False, False, None, {"path": page_path, "error": err or "Unknown error", "attempts": attempts}
 
     title = normalize_ws(doc.get("title") or entry.get("title") or slug)
     blocks = doc.get("blocks") or []
@@ -335,7 +434,7 @@ def process_entry(
         f"{body}\n"
     )
     write_markdown_file(out_dir, rel_file, md_content)
-    return True, (title, source_url, rel_file), None
+    return True, False, (title, source_url, rel_file), None
 
 
 # ---------------------------------------------------------------------------
@@ -352,13 +451,22 @@ def main() -> None:
         help="Path in format locale/application/slug",
     )
     parser.add_argument("--application-version", default="")
-    parser.add_argument("--out-dir", default="docs-md")
-    parser.add_argument("--max-pages", type=int, default=0, help="0 = all")
-    parser.add_argument("--delay", type=float, default=0.08,
-                        help="Seconds to sleep between requests (only in serial mode)")
-    parser.add_argument("--retries", type=int, default=2, help="Retries per page")
     parser.add_argument(
-        "--retry-backoff", type=float, default=1.25, help="Seconds multiplier between retries"
+        "--out-dir",
+        default="",
+        help="Output directory (default: docs/<application-version>, e.g. docs/5.8)",
+    )
+    parser.add_argument("--max-pages", type=int, default=0, help="0 = all")
+    parser.add_argument("--delay", type=float, default=0.5,
+                        help="Minimum seconds between requests globally across all workers (default: 0.5)")
+    parser.add_argument("--retries", type=int, default=4, help="Retries per request on 429/transient errors (default: 4)")
+    parser.add_argument(
+        "--retry-backoff", type=float, default=2.0,
+        help="Base seconds for exponential backoff between retries (default: 2.0)",
+    )
+    parser.add_argument(
+        "--max-backoff", type=float, default=120.0,
+        help="Maximum seconds to sleep during rate-limit/retry backoff (default: 120.0)",
     )
     parser.add_argument(
         "--pending-json",
@@ -408,26 +516,58 @@ def main() -> None:
     scraper = cloudscraper.create_scraper(
         browser={"browser": "chrome", "platform": "windows", "mobile": False}
     )
-    out_dir = Path(args.out_dir).resolve()
+    default_out = f"docs/{args.application_version}" if args.application_version else "docs/latest"
+    out_dir = Path(args.out_dir or default_out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    toc_params: Dict[str, str] = {"path": args.start_path}
-    if args.application_version:
-        toc_params["application_version"] = args.application_version
-
-    print("Fetching Table of Contents...")
-    toc_resp = scraper.get(
-        f"{BASE_API_URL}/table_of_content.json", params=toc_params, timeout=90
-    )
-    toc_resp.raise_for_status()
-    toc = toc_resp.json()
-
-    app_version = args.application_version or (toc.get("all_versions") or [""])[0]
+    rate_limiter = RateLimiter(min_interval=max(0.0, args.delay))
+    toc_tree_path = out_dir / "toc-tree.json"
     retry_mode = bool(args.retry_failures_from)
+
+    toc: Optional[Dict[str, Any]] = None
+    if skip_existing and toc_tree_path.exists():
+        try:
+            cached_toc = json.loads(toc_tree_path.read_text(encoding="utf-8"))
+            cached_ver = cached_toc.get("application_version") or ""
+            if (
+                cached_toc.get("start_path") == args.start_path
+                and cached_toc.get("entries")
+                and (not args.application_version or cached_ver == args.application_version)
+            ):
+                toc = cached_toc
+                print(f"Loaded cached Table of Contents from {toc_tree_path}")
+        except Exception:
+            toc = None
+
+    if toc is None:
+        toc_params: Dict[str, str] = {"path": args.start_path}
+        if args.application_version:
+            toc_params["application_version"] = args.application_version
+
+        print("Fetching Table of Contents...")
+        toc, toc_err, toc_attempts = fetch_json_with_retries(
+            scraper=scraper,
+            url=f"{BASE_API_URL}/table_of_content.json",
+            params=toc_params,
+            rate_limiter=rate_limiter,
+            retries=max(0, args.retries),
+            retry_backoff=args.retry_backoff,
+            max_backoff=args.max_backoff,
+            label="table_of_content.json",
+        )
+        if toc is None:
+            raise RuntimeError(
+                f"Failed to fetch Table of Contents after {toc_attempts} attempt(s): {toc_err}"
+            )
+
+    app_version = (
+        args.application_version
+        or toc.get("application_version")
+        or (toc.get("all_versions") or [""])[0]
+    )
 
     # Save the full hierarchical ToC tree for build_guide.py
     if args.save_toc and not retry_mode:
-        toc_tree_path = out_dir / "toc-tree.json"
         toc_tree_path.write_text(
             json.dumps(
                 {
@@ -490,12 +630,12 @@ def main() -> None:
     print(f"Processing {total} pages with {workers} worker(s). skip_existing={skip_existing}")
 
     if workers == 1:
-        # Serial path (original behavior + skip_existing)
+        # Serial path (rate-limited via RateLimiter; skips do not sleep)
         for idx, entry in enumerate(entries, start=1):
             slug = entry.get("slug") or ""
             page_path = entry.get("page_path") or f"{locale}/{app_slug}/{slug}"
             try:
-                ok, success_tuple, fail_dict = process_entry(
+                ok, skipped, success_tuple, fail_dict = process_entry(
                     scraper=scraper,
                     entry=entry,
                     locale=locale,
@@ -505,11 +645,13 @@ def main() -> None:
                     hash_to_relpath=hash_to_relpath,
                     retries=args.retries,
                     retry_backoff=args.retry_backoff,
+                    max_backoff=args.max_backoff,
+                    rate_limiter=rate_limiter,
                     skip_existing=skip_existing,
                 )
                 if ok and success_tuple:
                     successes.append(success_tuple)
-                    label = "SKIP" if skip_existing and (out_dir / success_tuple[2]).exists() else "OK  "
+                    label = "SKIP" if skipped else "OK  "
                     print(f"[{idx}/{total}] {label} {page_path}")
                 elif fail_dict:
                     failures.append(fail_dict)
@@ -517,17 +659,14 @@ def main() -> None:
             except Exception as exc:
                 failures.append({"path": page_path, "error": str(exc), "attempts": 1})
                 print(f"[{idx}/{total}] FAIL {page_path}: {exc}")
-            if args.delay > 0:
-                time.sleep(args.delay)
     else:
-        # Concurrent path
+        # Concurrent path (globally paced via shared RateLimiter)
         # We need per-thread scrapers — cloudscraper is not thread-safe
         def make_scraper() -> Any:
             return cloudscraper.create_scraper(
                 browser={"browser": "chrome", "platform": "windows", "mobile": False}
             )
 
-        import threading
         _local = threading.local()
 
         def get_scraper() -> Any:
@@ -535,11 +674,11 @@ def main() -> None:
                 _local.scraper = make_scraper()
             return _local.scraper
 
-        def worker_fn(idx: int, entry: Dict[str, Any]) -> Tuple[int, bool, Any, Any]:
+        def worker_fn(idx: int, entry: Dict[str, Any]) -> Tuple[int, bool, bool, Any, Any]:
             _scraper = get_scraper()
             page_path = entry.get("page_path") or ""
             try:
-                ok, success_tuple, fail_dict = process_entry(
+                ok, skipped, success_tuple, fail_dict = process_entry(
                     scraper=_scraper,
                     entry=entry,
                     locale=locale,
@@ -549,11 +688,13 @@ def main() -> None:
                     hash_to_relpath=hash_to_relpath,
                     retries=args.retries,
                     retry_backoff=args.retry_backoff,
+                    max_backoff=args.max_backoff,
+                    rate_limiter=rate_limiter,
                     skip_existing=skip_existing,
                 )
-                return idx, ok, success_tuple, fail_dict
+                return idx, ok, skipped, success_tuple, fail_dict
             except Exception as exc:
-                return idx, False, None, {"path": page_path, "error": str(exc), "attempts": 1}
+                return idx, False, False, None, {"path": page_path, "error": str(exc), "attempts": 1}
 
         with ThreadPoolExecutor(max_workers=workers) as executor:
             future_map = {
@@ -564,10 +705,11 @@ def main() -> None:
                 idx, entry = future_map[future]
                 page_path = entry.get("page_path") or entry.get("slug") or ""
                 try:
-                    _idx, ok, success_tuple, fail_dict = future.result()
+                    _idx, ok, skipped, success_tuple, fail_dict = future.result()
                     if ok and success_tuple:
                         successes.append(success_tuple)
-                        print(f"[{_idx}/{total}] OK   {page_path}")
+                        label = "SKIP" if skipped else "OK  "
+                        print(f"[{_idx}/{total}] {label} {page_path}")
                     elif fail_dict:
                         failures.append(fail_dict)
                         print(f"[{_idx}/{total}] FAIL {page_path}: {fail_dict['error']}")

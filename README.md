@@ -15,7 +15,7 @@
 Official Unreal Engine documentation lives behind a JavaScript-heavy web interface. This project downloads the entire documentation corpus and converts it to clean, structured Markdown — the native format preferred by LLMs and embedding models.
 
 | Format | Use case |
-|--------|----------|
+| ------ | -------- |
 | 3,444 individual `.md` files | RAG pipelines, AI code assistants, semantic search |
 | `GUIDE_BOOK.md` (~30 MB) | Full-corpus context, local LLM input, `Ctrl+F` search |
 | `GUIDE_INDEX.md` | Hierarchical overview, LLM navigation hints |
@@ -44,7 +44,7 @@ claude mcp add --transport stdio ue5-docs -- python -m mcp_server.server --docs-
 
 Then in any Claude Code session:
 
-```
+```text
 What is the Gameplay Ability System in Unreal Engine?
 How do I implement replication for a custom Actor?
 ```
@@ -90,7 +90,7 @@ python scripts/build_guide.py --mode index --docs-dir docs-md-py
 The included MCP server exposes three tools to any MCP-compatible LLM:
 
 | Tool | Description |
-|------|-------------|
+| ---- | ----------- |
 | `search_docs` | Search docs by keyword, topic, or class name |
 | `get_doc` | Read the full content of a specific page |
 | `list_sections` | Browse top-level documentation categories |
@@ -146,7 +146,7 @@ See [`LLM_INTEGRATION.md`](LLM_INTEGRATION.md) for detailed strategies:
 Each Unreal Engine release is frozen as a **git tag**. `main` always contains the latest version.
 
 | Tag | UE Version | Status |
-|-----|-----------|--------|
+| --- | ---------- | ------ |
 | `v5.7` | Unreal Engine 5.7 | Current (3,444 pages) |
 | `v5.8` | Unreal Engine 5.8 | Planned |
 
@@ -174,7 +174,8 @@ python scripts/scrape_epic_docs.py --out-dir docs-md-py --force
 ```
 
 **Scraper features:**
-- Multi-threaded (configurable workers)
+
+- Multi-threaded `(configurable workers)`
 - Resumable — skips already-downloaded pages
 - Exponential backoff on failures
 - Generates `INDEX.md`, `FAILURES.md`, and `pending-routes.json` on completion
@@ -183,7 +184,7 @@ python scripts/scrape_epic_docs.py --out-dir docs-md-py --force
 
 ## Repository Structure
 
-```
+```text
 ue5-docs-mcp/
 ├── docs-md-py/
 │   └── en-us/unreal-engine/     ← 3,444 Markdown files (the corpus)
@@ -211,7 +212,7 @@ ue5-docs-mcp/
 ## Documentation Coverage
 
 | Metric | Value |
-|--------|-------|
+| ------ | ----- |
 | UE version | 5.7 |
 | Pages downloaded | 3,444 |
 | Failed pages (404) | 26 (deprecated tools/removed sections) |

@@ -1,0 +1,32 @@
+# Has Tag
+
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/HasTag
+
+> Application Version: 5.8
+
+### Description
+
+Returns true if a given item in the hierarchy has a specific tag stored in the metadata
+
+### Information
+
+|  |  |
+| --- | --- |
+| Plugin | [ControlRig](https://dev.epicgames.com/documentation/unreal-engine/API/PluginIndex/ControlRig?application_version=5.8) |
+| Category | Hierarchy |
+| Tags | MetadataExists,HasKey,Tagging,FindTag |
+| Type | [FRigUnit\_HasMetadataTag](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRig/FRigUnit_HasMetadataTag?application_version=5.8) |
+
+### Inputs
+
+| Name | Description | Permitted Types | Default Value |
+| --- | --- | --- | --- |
+| Item | The item to check the metadata for | [Rig Element Key](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRig/FRigElementKey?application_version=5.8) | (Type=Bone,Name="") |
+| Tag | The name of the tag to check | [FName](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FName?application_version=5.8) | None |
+| NameSpace | Defines in which namespace the metadata will be looked up | [Rig Meta Data Name Space](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ControlRig/ERigMetaDataNameSpace?application_version=5.8) | Self |
+
+### Outputs
+
+| Name | Description | Permitted Types | Default Value |
+| --- | --- | --- | --- |
+| Found | True if the item has the metadata | [bool](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core?application_version=5.8) |  |
