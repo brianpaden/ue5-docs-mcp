@@ -9,19 +9,30 @@ on:
 permissions:
   contents: write
 
+env:
+  UE_VERSION: "5.8"
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: 3.x
-          cache: "pip"
+          enable-cache: true
+
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: uv sync --locked --no-default-groups --group site
+
       - name: Generate MkDocs configuration
-        run: python scripts/build_guide.py --mode mkdocs --docs-dir docs-md-py
+        run: >
+          uv run ue5-docs --docs-root docs guide
+          --mode mkdocs
+          --version ${{ env.UE_VERSION }}
+          --out mkdocs.yml
+          --site-name "Unreal Engine ${{ env.UE_VERSION }} Docs"
+
       - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy --force
+        run: uv run mkdocs gh-deploy --force

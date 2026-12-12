@@ -1,21 +1,24 @@
 # LLM Integration Guide — UE5 Docs
 
-This guide explains how to use the 3,444-page Unreal Engine 5.7 documentation corpus with LLMs, AI code assistants, and RAG pipelines.
+This guide explains how to use the versioned Unreal Engine documentation corpus (`docs/<version>/`, ~3,600 pages per version) with LLMs, AI code assistants, and RAG pipelines.
 
 ---
 
-## Option 1 — MCP Server (Claude Code — Best Option)
+## Option 1 — MCP Server (Best Option)
 
-The bundled MCP server gives Claude direct search access to the entire documentation corpus without flooding the context window.
+The bundled MCP server gives your assistant hybrid keyword + semantic search over every local UE version, without flooding the context window.
 
 ### Setup
 
 ```bash
-git clone https://github.com/chcardenasto/DocUnrealEngine.git
-cd DocUnrealEngine
-pip install -e ".[mcp]"
-claude mcp add --transport stdio ue5-docs -- python -m mcp_server.server --docs-dir ./docs-md-py
+git clone https://github.com/CharlieCardenasToledo/ue5-docs-mcp.git
+cd ue5-docs-mcp
+uv sync
+uv run ue5-docs index --version 5.8          # build the local hybrid RAG index
+claude mcp add --scope user ue5-docs -- uv run --directory "$PWD" ue5-docs serve
 ```
+
+For Antigravity, Cursor, or other clients, see the config table in the [README](README.md#register-the-mcp-server).
 
 ### What Claude can do after setup
 
@@ -64,8 +67,8 @@ This creates an `.mcp.json` in your project root.
     },
     "ue5-docs": {
       "type": "stdio",
-      "command": "python",
-      "args": ["-m", "mcp_server.server", "--docs-dir", "/path/to/DocUnrealEngine/docs-md-py"]
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve", "--default-version", "5.8"]
     }
   }
 }
@@ -74,7 +77,7 @@ This creates an `.mcp.json` in your project root.
 **Step 4 — Open Claude Code in your Unreal project directory**
 
 Claude now has both:
-- Documentation lookup (our server, 3,444 pages)
+- Documentation lookup (our server, every local UE version)
 - Editor control (Unreal's server — spawn actors, set materials, run tests, etc.)
 
 ### Example dual-server workflow
@@ -104,10 +107,10 @@ Claude:
 
 ## Option 3 — AI Code Assistants (Cursor, GitHub Copilot, Cline)
 
-Index the `docs-md-py` folder as a workspace source:
+Index a version folder (e.g. `docs/5.8`) as a workspace source:
 
 1. Open your Unreal project in **Cursor**
-2. Add `DocUnrealEngine/docs-md-py` as a secondary workspace folder
+2. Add `ue5-docs-mcp/docs/5.8` as a secondary workspace folder
 3. Use `@Codebase` or `@Folders` when asking questions
 4. The AI indexes all `.md` files and uses them as precise context
 
@@ -119,7 +122,7 @@ Works with any editor that supports workspace-level AI indexing.
 
 For a no-code "Unreal Engine Expert":
 
-1. Zip the `docs-md-py` folder: `zip -r ue5-docs.zip docs-md-py/`
+1. Zip a version folder: `zip -r ue5-docs-5.8.zip docs/5.8/en-us/`
 2. Upload to your platform:
    - **Claude Projects** — upload the ZIP, create a project
    - **Custom GPTs (OpenAI)** — upload under Knowledge
@@ -127,7 +130,7 @@ For a no-code "Unreal Engine Expert":
 3. The platform extracts Markdown files and builds an automatic RAG index
 
 **Token budget note:**
-- `GUIDE_BOOK.md` ≈ 7–8 million tokens (too large for most models directly)
+- `GUIDE_BOOK.md` ≈ 7–8 million tokens (too large for most models directly; generate with `uv run ue5-docs guide --mode book --version 5.8`)
 - Individual files average ~2,000 tokens (perfect for chunking)
 - `GUIDE_INDEX.md` is lightweight — feed it first, then request specific pages
 
@@ -135,14 +138,17 @@ For a no-code "Unreal Engine Expert":
 
 ## Option 5 — Custom RAG Pipeline (LangChain / LlamaIndex)
 
+> [!TIP]
+> The bundled `ue5-docs index` already builds a local hybrid index (SQLite FTS5 + `sqlite-vec`, `BAAI/bge-small-en-v1.5` via fastembed) with no API keys required. The example below is only for bringing the corpus into your own stack.
+
 ```python
 from langchain_community.document_loaders import DirectoryLoader
 from langchain_text_splitters import MarkdownHeaderTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_openai import OpenAIEmbeddings
 
-# Load all 3,444 Markdown files
-loader = DirectoryLoader("./docs-md-py", glob="**/*.md", show_progress=True)
+# Load all Markdown files for one UE version
+loader = DirectoryLoader("./docs/5.8", glob="**/*.md", show_progress=True)
 docs = loader.load()
 
 # Split by Markdown headers (preserves semantic boundaries)
@@ -169,4 +175,4 @@ results = vectorstore.similarity_search("How does UGameplayAbility handle cooldo
 - **Use the index first**: Feed `GUIDE_INDEX.md` to a large-context model and ask it to identify which files are relevant before you load them
 - **Cite sources**: Each file starts with `> Source: https://dev.epicgames.com/...` — ask the LLM to cite this URL in its answers
 - **Class names beat descriptions**: Search `"UAbilitySystemComponent"` rather than `"ability component class"`
-- **Version pinning**: All files include `> Application Version: 5.7` — useful when asking models to differentiate between UE versions
+- **Version pinning**: All files include `> Application Version: 5.x`, and every MCP tool accepts `version="5.7"` / `"5.8"` to query a specific release

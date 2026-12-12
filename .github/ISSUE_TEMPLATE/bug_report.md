@@ -7,9 +7,10 @@ assignees: ''
 ---
 
 **Component**
-- [ ] Scraper (`scrape_epic_docs.py`)
-- [ ] Builder (`build_guide.py`)
-- [ ] MCP Server (`mcp_server/server.py`)
+- [ ] Scraper (`ue5_docs_mcp.scraper` / `ue5-docs scrape`)
+- [ ] Guide builder (`ue5_docs_mcp.guide` / `ue5-docs guide`)
+- [ ] RAG indexer / search (`ue5_docs_mcp.rag` / `ue5-docs index`)
+- [ ] MCP Server (`ue5_docs_mcp.server` / `ue5-docs serve`)
 - [ ] GitHub Actions / CI
 
 **Describe the bug**
@@ -31,4 +32,5 @@ Paste the full error or traceback here
 **Environment**
 - OS:
 - Python version:
+- `ue5-docs --version`:
 - UE version targeted:

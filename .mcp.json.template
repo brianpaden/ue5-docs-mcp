@@ -2,14 +2,15 @@
   "mcpServers": {
     "ue5-docs": {
       "type": "stdio",
-      "command": "python",
+      "command": "uv",
       "args": [
-        "-m",
-        "mcp_server.server",
-        "--docs-dir",
-        "/REPLACE/WITH/PATH/TO/DocUnrealEngine/docs-md-py"
+        "run",
+        "--directory",
+        "/REPLACE/WITH/PATH/TO/ue5-docs-mcp",
+        "ue5-docs",
+        "serve"
       ],
-      "description": "Unreal Engine 5.7 documentation search and retrieval"
+      "description": "Unreal Engine versioned documentation with hybrid RAG search (auto-selects the newest version under docs/<version>/)"
     },
     "unreal-editor": {
       "url": "http://127.0.0.1:8000/mcp",
